@@ -1,5 +1,6 @@
 from manim import *
 from manim_slides import ThreeDSlide
+from typing_extensions import runtime
 
 config.background_color = WHITE
 light_theme_style = {
@@ -10,19 +11,21 @@ light_theme_style = {
 
 class BlackBox(ThreeDSlide):
     def construct(self):
-        black_box_txt = Text('"Black Box"', font_size=36, color=BLACK)
-        intro_prefix = Text(
-            "A Deep Neural Network is often referred to as a ",
-            font_size=36,
-            color=BLACK,
-        )
-        black_box_txt.next_to(intro_prefix, DOWN, buff=0.2)
-        intro = VGroup(intro_prefix, black_box_txt)
-        intro.to_corner(UP, buff=0.5)
-        self.add_fixed_in_frame_mobjects(intro)
-        self.play(Write(intro), run_time=2)
-        self.wait(3)
-        self.next_slide()
+        enable_text: bool = False
+        if enable_text:
+            black_box_txt = Text('"Black Box"', font_size=36, color=BLACK)
+            intro_prefix = Text(
+                "A Deep Neural Network is often referred to as a ",
+                font_size=36,
+                color=BLACK,
+            )
+            black_box_txt.next_to(intro_prefix, DOWN, buff=0.2)
+            intro = VGroup(intro_prefix, black_box_txt)
+            intro.to_corner(UP, buff=0.5)
+            self.add_fixed_in_frame_mobjects(intro)
+            self.play(Write(intro), run_time=2)
+            self.wait(3)
+            self.next_slide()
         blackbox = Cube(
             side_length=3, fill_opacity=1, stroke_width=5, **light_theme_style
         )
@@ -35,56 +38,66 @@ class BlackBox(ThreeDSlide):
 
         self.begin_ambient_camera_rotation(rate=0.3)
         self.set_camera_orientation(phi=75 * DEGREES, theta=30 * DEGREES)
-        self.play(
-            LaggedStart(
-                FadeOut(intro_prefix), FadeOut(black_box_txt), lag_ratio=0.8, run_time=2
-            ),
-            Write(blackbox, run_time=2),
-            run_time=5,
-        )
+
+        animations = [Write(blackbox, run_time=2)]
+        if enable_text:
+            # fade out the different text
+            animations.insert(0,
+                LaggedStart(
+                    FadeOut(intro_prefix), FadeOut(black_box_txt), lag_ratio=0.8, run_time=2
+                )
+            )
+
+        self.play(*animations, run_time=5)
+        del animations
         self.wait(1)
         self.next_slide()
         self.simulate_input_output(blackbox)
 
-        question = Text("What's inside the black box?", font_size=36, color=BLACK)
-        question.to_corner(UP, buff=0.5)
-        self.add_fixed_in_frame_mobjects(question)
-
-        self.play(
-            Write(question),
-            Circumscribe(
-                blackbox,
-                Rectangle,
-                color=ManimColor("#58C4DD"),
-                buff=1.0,
-                stroke_width=5,
-            ),
-            run_time=2,
-        )
-
-        self.wait(3)
-        self.next_slide()
-        self.play(FadeOut(question), run_time=2)
-
-        question = Text(
-            'What if we could "look inside" the black box?', font_size=36, color=BLACK
-        )
-        question.to_corner(UP, buff=0.5)
-        self.add_fixed_in_frame_mobjects(question)
-
-        self.play(
-            Write(question),
+        animations = [
             TransformMatchingShapes(
                 blackbox, whitebox, replace_mobject_with_target_in_scene=True
-            ),
-            run_time=2,
-        )
+            )
+        ]
+        if enable_text:
+            question = Text("What's inside the black box?", font_size=36, color=BLACK)
+            question.to_corner(UP, buff=0.5)
+            self.add_fixed_in_frame_mobjects(question)
+
+            self.play(
+                Write(question),
+                Circumscribe(
+                    blackbox,
+                    Rectangle,
+                    color=ManimColor("#58C4DD"),
+                    buff=1.0,
+                    stroke_width=5,
+                ),
+                run_time=2,
+            )
+
+            self.wait(3)
+            self.next_slide()
+            self.play(FadeOut(question), run_time=2)
+
+            question = Text(
+                'What if we could "look inside" the black box?', font_size=36, color=BLACK
+            )
+            question.to_corner(UP, buff=0.5)
+            self.add_fixed_in_frame_mobjects(question)
+            animations.insert(0, Write(question))
+
+        self.play(*animations, run_time=2)
+        del animations
         self.wait(1)
         self.next_slide()
         self.simulate_input_output(whitebox)
         self.wait(1)
         self.next_slide(loop=True)
-        self.play(FadeOut(question, run_time=2), Uncreate(whitebox, run_time=5))
+        animations = [Uncreate(whitebox, run_time=5)]
+        if enable_text:
+            animations.insert(0, FadeOut(question, run_time=2))
+        self.play(*animations)
         self.wait(1)
 
     def simulate_input_output(self, box: Cube):
