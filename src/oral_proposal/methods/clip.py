@@ -2,20 +2,17 @@ import numpy as np
 import torch
 from manim import *
 from manim_slides import Slide
-
 # from manim_timeline import ItemColor
-from manim_timeline.axes import make_axes, AxisConfig
-
+from manim_timeline.axes import AxisConfig, make_axes
 from soft.datasets import LabeledDataset
 from soft.fuzzy.logic.rules import LinguisticVariables
-from soft.utilities.reproducibility import set_rng, load_configuration
 from soft.fuzzy.sets.continuous.impl import Gaussian
-from soft.fuzzy.unsupervised.granulation.online.clip import (
-    apply_categorical_learning_induced_partitioning as CLIP,
-)
+from soft.fuzzy.unsupervised.granulation.online.clip import \
+    apply_categorical_learning_induced_partitioning as CLIP
+from soft.utilities.reproducibility import load_configuration, set_rng
 
-from src.oral_proposal.methods.common import ItemColor
 from src.manim_presentation.utils import get_project_root
+from src.oral_proposal.methods.common import ItemColor
 from unit_tests.computing.test_self_organize import get_cart_pole_example_data
 
 set_rng(1)

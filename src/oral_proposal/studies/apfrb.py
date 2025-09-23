@@ -1,17 +1,16 @@
 import igraph as ig
 from manim import *
-from manim_slides import Slide
-
-from manim_timeline.graph import GraphPair
-from manim_beamer.slides import SlideShow, SlideWithList
 from manim_beamer.bibtex import BibTexManager
-from manim_beamer.lists import ItemizedList, BulletedList as BL
+from manim_beamer.lists import BulletedList as BL
+from manim_beamer.lists import ItemizedList
+from manim_beamer.slides import SlideShow, SlideWithList
+from manim_slides import Slide
+from manim_timeline.graph import GraphPair
+
 from src.defense.publications import Publications
-from src.manim_presentation.utils import get_project_root
 from src.graph_example import NoCodeGraph as MyGraph
-from src.oral_proposal.studies.pyrenees import (
-    IntelligentTutoringSystemResults,
-)
+from src.manim_presentation.utils import get_project_root
+from src.oral_proposal.studies.pyrenees import IntelligentTutoringSystemResults
 
 config.background_color = WHITE
 light_theme_style = {

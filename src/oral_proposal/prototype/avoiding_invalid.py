@@ -1,8 +1,8 @@
 from manim import *
-
-from manim_beamer.slides import SlideWithBlocks
 from manim_beamer.blocks import AlertBlock, ExampleBlock, RemarkBlock
-from manim_beamer.lists import DisadvantagesList, AdvantagesList, ItemizedList
+from manim_beamer.lists import AdvantagesList, DisadvantagesList, ItemizedList
+from manim_beamer.slides import SlideWithBlocks
+
 from src.oral_proposal.studies.fyd import get_scalar_cardinality
 
 config.background_color = WHITE

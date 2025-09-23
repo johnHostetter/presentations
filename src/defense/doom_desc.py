@@ -1,17 +1,6 @@
+from manim import (BLACK, DOWN, RIGHT, WHITE, FadeIn, FadeOut, Group,
+                   ImageMobject, Tex, VGroup, config)
 from manim_slides import Slide
-from manim import (
-    config,
-    BLACK,
-    WHITE,
-    ImageMobject,
-    Group,
-    Tex,
-    RIGHT,
-    DOWN,
-    VGroup,
-    FadeIn,
-    FadeOut,
-)
 
 from src.manim_presentation.utils import get_project_root
 

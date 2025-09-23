@@ -1,4 +1,5 @@
-from manim import config, BLACK, WHITE, ImageMobject, Write, SVGMobject, Unwrite
+from manim import (BLACK, WHITE, ImageMobject, SVGMobject, Unwrite, Write,
+                   config)
 from manim_slides import Slide
 from natsort import natsorted
 

@@ -1,13 +1,12 @@
 from manim import *
+from manim_beamer.lists import BulletedList as BL
+from manim_beamer.lists import ItemizedList
 from manim_beamer.slides import SlideShow, SlideWithList
-from manim_beamer.lists import ItemizedList, BulletedList as BL
 
-from src.oral_proposal.introduction.dnn import (
-    pros_and_cons as dnn_pros_and_cons,
-)
-from src.oral_proposal.introduction.nfn import (
-    pros_and_cons as nfn_pros_and_cons,
-)
+from src.oral_proposal.introduction.dnn import \
+    pros_and_cons as dnn_pros_and_cons
+from src.oral_proposal.introduction.nfn import \
+    pros_and_cons as nfn_pros_and_cons
 from src.oral_proposal.introduction.proposal import get_proposal
 
 config.background_color = WHITE

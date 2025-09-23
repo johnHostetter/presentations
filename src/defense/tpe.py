@@ -1,8 +1,7 @@
-from manim import TexTemplate, BOLD, Tex, VGroup
-from typer.colors import BLACK
-
+from manim import BLACK, BOLD, Tex, TexTemplate, VGroup
+from manim_beamer.lists import BulletedList as BL
+from manim_beamer.lists import ItemizedList
 from manim_beamer.slides import SlideWithList
-from manim_beamer.lists import ItemizedList, BulletedList as BL
 
 
 class TPE(SlideWithList):
@@ -60,7 +59,7 @@ class TPE(SlideWithList):
                 ),
                 VGroup(
                     Tex(
-                        r"720 \& 300 trials per DOOM task for DNN and NFN, respectively",
+                        r"720 trials per DOOM task for DNN and NFN, respectively",
                         color=BLACK,
                         tex_template=myTemplate,
                         font_size=42,

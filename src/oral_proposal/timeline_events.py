@@ -2,26 +2,27 @@
 This script is used to assist in the creation of a timeline of events.
 """
 
-from manim_beamer.slides import PromptSlide
 from manim_beamer.bibtex import BibTexManager
-from manim_beamer.images import CaptionedSVG, CaptionedJPG
+from manim_beamer.images import CaptionedJPG, CaptionedSVG
+from manim_beamer.slides import PromptSlide
 from manim_timeline.timeline_helper import TimelineEvent
+
 from src.manim_presentation.utils import get_project_root
 from src.oral_proposal.conclusion.existing_issues import curr_limitations
 from src.oral_proposal.conclusion.new_horizons import proposed_studies
 from src.oral_proposal.conclusion.plan import proposed_plan
+from src.oral_proposal.introduction.linguistics import define_linguistics
 from src.oral_proposal.methods.clip import CLIPDemo
 from src.oral_proposal.methods.cql import CQLDemo
 from src.oral_proposal.methods.ecm import ECMDemo
-from src.oral_proposal.people.zadeh import Zadeh
-from src.oral_proposal.people.godel import Godel
-from src.oral_proposal.people.einstein import Einstein
-from src.oral_proposal.people.max_black import MaxBlack
 from src.oral_proposal.people.aristotle import Aristotle
-from src.oral_proposal.people.lukasiewicz import Lukasiewicz
-from src.oral_proposal.people.plato import PlatoTheoryOfForms
 from src.oral_proposal.people.bertrand_russell import BertrandRussell
-from src.oral_proposal.introduction.linguistics import define_linguistics
+from src.oral_proposal.people.einstein import Einstein
+from src.oral_proposal.people.godel import Godel
+from src.oral_proposal.people.lukasiewicz import Lukasiewicz
+from src.oral_proposal.people.max_black import MaxBlack
+from src.oral_proposal.people.plato import PlatoTheoryOfForms
+from src.oral_proposal.people.zadeh import Zadeh
 
 
 def make_ww2_slide(file_name: str, poi: int, caption: str) -> TimelineEvent:

@@ -1,16 +1,19 @@
 from dataclasses import dataclass
-from typing import Tuple, Set, List as ListType, Union as UnionType, Dict as DictType
+from typing import Dict as DictType
+from typing import List as ListType
+from typing import Set, Tuple
+from typing import Union as UnionType
 
-import torch
 import igraph as ig
+import torch
 from manim import *
 from manim_slides import Slide
+from soft.computing.blueprints.factory import SystematicDesignProcess
+from soft.computing.organize import SelfOrganize
+from soft.datasets import LabeledDataset
+from soft.utilities.reproducibility import load_configuration
 
 from src.graph_example import NoCodeGraph
-from soft.datasets import LabeledDataset
-from soft.computing.organize import SelfOrganize
-from soft.computing.blueprints.factory import SystematicDesignProcess
-from soft.utilities.reproducibility import load_configuration
 
 config.background_color = WHITE
 light_theme_style = {

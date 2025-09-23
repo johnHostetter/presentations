@@ -2,23 +2,18 @@ import random
 from typing import Set, Tuple
 
 import igraph as ig
+from animations.beamer.lists import BulletedList as BL
+from animations.beamer.lists import ItemizedList
+from animations.beamer.presentation.bibtex import BibTexManager
+from animations.beamer.presentation.studies.pyrenees import \
+    IntelligentTutoringSystemResults
+from animations.beamer.slides import (SlideShow, SlideWithList, SlideWithTable,
+                                      SlideWithTables)
 from manim import *
 from manim_slides import Slide
+from manim_timeline.graph import GraphPair
 
 from src.graph_example import NoCodeGraph
-from manim_timeline.graph import GraphPair
-from animations.beamer.presentation.bibtex import BibTexManager
-from animations.beamer.lists import ItemizedList, BulletedList as BL
-from animations.beamer.slides import (
-    SlideShow,
-    SlideWithList,
-    SlideWithTable,
-    SlideWithTables,
-)
-from animations.beamer.presentation.studies.pyrenees import (
-    IntelligentTutoringSystemResults,
-)
-
 from src.manim_presentation.utils import get_project_root
 
 config.background_color = WHITE

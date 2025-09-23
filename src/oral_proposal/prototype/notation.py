@@ -1,7 +1,7 @@
 from manim import *
-
+from manim_beamer.lists import BulletedList as BL
+from manim_beamer.lists import ItemizedList
 from manim_beamer.slides import SlideWithList
-from manim_beamer.lists import ItemizedList, BulletedList as BL
 
 config.background_color = WHITE
 light_theme_style = {
@@ -28,7 +28,8 @@ def get_notation() -> SlideWithList:
                 VGroup(
                     Tex(
                         r"Membership Matrix, $\boldsymbol{\mu}(\mathbf{x})$",
-                        color=BLACK, font_size=42
+                        color=BLACK,
+                        font_size=42,
                     )
                 ),
                 # VGroup(Tex(r"\textbf{Membership Matrix:}", color=BLACK)),
@@ -89,7 +90,8 @@ def get_notation() -> SlideWithList:
                 VGroup(
                     Tex(
                         r"Premise Calculation, $\boldsymbol{\mu}(\mathbf{x}) \odot \mathbf{M}$",
-                        color=BLACK, font_size=42
+                        color=BLACK,
+                        font_size=42,
                     )
                 ),
                 # VGroup(Tex(r"\textbf{Premise Calculation:}", color=BLACK)),
@@ -104,7 +106,13 @@ def get_notation() -> SlideWithList:
                 #         ),
                 #     ]
                 # ),
-                VGroup(Tex(r"Rule Connection Matrix, $\mathbf{I}$", color=BLACK, font_size=42)),
+                VGroup(
+                    Tex(
+                        r"Rule Connection Matrix, $\mathbf{I}$",
+                        color=BLACK,
+                        font_size=42,
+                    )
+                ),
                 # VGroup(Tex(r"\textbf{Rule Connection Matrix:}", color=BLACK)),
                 ItemizedList(
                     items=[
@@ -145,7 +153,7 @@ def get_notation() -> SlideWithList:
                 ),
             ]
         ),
-        adjust_by_height=True,
+        # adjust_by_height=True,
     )
 
 

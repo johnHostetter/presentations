@@ -1,18 +1,15 @@
 from manim import *
-
 from manim_beamer.slides import SlideShow
-from src.oral_proposal.prototype.avoiding_invalid import (
-    avoiding_invalid_selections,
-)
-from src.oral_proposal.prototype.constrained_gumbel_softmax import (
-    constrained_gumbel_softmax,
-)
+
+from src.oral_proposal.prototype.avoiding_invalid import \
+    avoiding_invalid_selections
+from src.oral_proposal.prototype.constrained_gumbel_softmax import \
+    constrained_gumbel_softmax
 from src.oral_proposal.prototype.gumbel_max_trick import gumbel_noise
 from src.oral_proposal.prototype.issue_with_logits import issue_with_logits
 from src.oral_proposal.prototype.notation import get_notation
-from src.oral_proposal.prototype.numerical_instability import (
-    fix_numerical_stability,
-)
+from src.oral_proposal.prototype.numerical_instability import \
+    fix_numerical_stability
 from src.oral_proposal.prototype.relax_links import relax_links
 from src.oral_proposal.prototype.why_e_delayed import why_e_delayed
 from src.oral_proposal.prototype.why_modify_gumbel import why_modify_gumbel

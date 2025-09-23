@@ -1,8 +1,8 @@
-from manim import config, BLACK, WHITE, Tex, VGroup, ORIGIN
-
+from manim import BLACK, ORIGIN, WHITE, Tex, VGroup, config
 from manim_beamer.bibtex import BibTexManager
 from manim_beamer.lists import ItemizedList
-from manim_beamer.slides import SlideWithList
+from manim_beamer.slides import SlideWithBlocks, SlideWithList
+
 from src.manim_presentation.utils import get_project_root
 
 config.background_color = WHITE
@@ -12,7 +12,7 @@ light_theme_style = {
 }
 
 
-class Publications(SlideWithList):
+class Publications(SlideWithBlocks):
     """
     Create a slide containing a list of my publications.
     """
@@ -22,6 +22,7 @@ class Publications(SlideWithList):
         from functools import partial
 
         entries = [
+            bib["ijcai2025p505"],
             bib["mirajul2024edm"],
             bib["abdelshiheed2024example"],
             bib["hostetter2023xai"],
@@ -37,38 +38,40 @@ class Publications(SlideWithList):
             entry_tex = self.convert_entry_to_long_pub(bib, entry)
             entries[i] = entry_tex
 
-        pending_pub = VGroup(
-            Tex(
-                r"\textbf{Hostetter, J.}, Saha, A., Islam, M., Barnes, T., and Chi, M. (2025). "
-                r"Human-Readable Neuro-Fuzzy Networks from Frequent Yet Discernible Patterns "
-                r"in Reward-Based Environments. \textit{(In Review at IJCAI 2025)}.",
-                color=BLACK,
-                tex_environment="flushleft",
-            )
+        # pending_pub = VGroup(
+        #     Tex(
+        #         r"\textbf{Hostetter, J.}, Saha, A., Islam, M., Barnes, T., and Chi, M. (2025). "
+        #         r"Human-Readable Neuro-Fuzzy Networks from Frequent Yet Discernible Patterns "
+        #         r"in Reward-Based Environments. \textit{(In Review at IJCAI 2025)}.",
+        #         color=BLACK,
+        #         tex_environment="flushleft",
+        #     )
+        # )
+        # entries.insert(0, pending_pub)
+
+        pubs_tex_string: str = ""
+        for entry in entries:
+            pubs_tex_string += "\\item " + entry[0].tex_string + " "
+
+        pubs_tex_string: str = (
+            "\\begin{enumerate} " + pubs_tex_string + " \\end{enumerate}"
         )
-        entries.insert(0, pending_pub)
 
         super().__init__(
             title="Publications",
-            subtitle="",
-            beamer_list=ItemizedList(
-                items=entries,
-                default_m_object=partial(Tex, tex_environment="flushleft"),
-            ),
-            adjust_by_height=True,
+            subtitle="Last Update: September 24, 2025",
+            blocks=[VGroup(Tex(pubs_tex_string, color=BLACK))],
         )
 
     @staticmethod
     def convert_entry_to_long_pub(bib, entry):
-        authors: str  = bib.get_author_last_names_only(entry, et_al=False)
+        authors: str = bib.get_author_last_names_only(entry, et_al=False)
         if "Hostetter, J." in authors:
             authors = authors.replace(
-            r"Hostetter, J.", r"\textbf{Hostetter, J.}"
+                r"Hostetter, J.", r"\textbf{Hostetter, J.}"
             )  # for apa format
         elif "Hostetter" in authors:
-            authors = authors.replace(
-            r"Hostetter", r"\textbf{Hostetter}"
-            )
+            authors = authors.replace(r"Hostetter", r"\textbf{Hostetter}")
 
         title = entry["title"].replace("{", "").replace("}", "")
         place = entry["booktitle"] if "booktitle" in entry else entry["journal"]
@@ -85,7 +88,8 @@ class Publications(SlideWithList):
         entry_tex = VGroup(
             Tex(
                 BibTexManager.wrap_by_word(
-                    apa_citation_str, num_of_words=8
+                    apa_citation_str,
+                    num_of_words=8,
                     # f"{authors}. {title} {place}, {entry['year']}.", num_of_words=8
                 ),
                 color=BLACK,

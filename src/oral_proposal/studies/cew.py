@@ -1,15 +1,16 @@
-from typing import Union, List
-from manim import config, ImageMobject, Tex, Group, VGroup, WHITE, BLACK, Any, DOWN
+from typing import List, Union
+
+from manim import (BLACK, DOWN, WHITE, Any, Group, ImageMobject, Tex, VGroup,
+                   config)
+from manim_beamer.bibtex import BibTexManager
+from manim_beamer.lists import BulletedList as BL
+from manim_beamer.lists import ItemizedList
+from manim_beamer.slides import SlideShow, SlideWithList
 from manim_slides.slide import Slide
 
-from manim_beamer.bibtex import BibTexManager
-from manim_beamer.slides import SlideShow, SlideWithList
-from manim_beamer.lists import ItemizedList, BulletedList as BL
 from src.defense.publications import Publications
-from src.oral_proposal.studies.pyrenees import (
-    IntelligentTutoringSystemResults,
-)
 from src.manim_presentation.utils import get_project_root
+from src.oral_proposal.studies.pyrenees import IntelligentTutoringSystemResults
 
 config.background_color = WHITE
 light_theme_style = {

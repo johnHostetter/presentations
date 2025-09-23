@@ -1,31 +1,28 @@
 from functools import partial
 from itertools import groupby
-from typing import Tuple, Set, Dict as DictType, List as ListType, Union as UnionType
+from typing import Dict as DictType
+from typing import List as ListType
+from typing import Set, Tuple
+from typing import Union as UnionType
 
+import igraph as ig
 import numpy as np
 import torch
-import igraph as ig
 from manim import *
-from manim_slides import Slide
-
 from manim_beamer import MANIM_BLUE
+from manim_slides import Slide
+from manim_timeline.axes import AxisConfig, make_axes
 from manim_timeline.graph import GraphPair
-from manim_timeline.axes import make_axes, AxisConfig
-from soft.datasets import LabeledDataset
-from soft.computing.organize import SelfOrganize
-from soft.computing.knowledge import KnowledgeBase
 from soft.computing.blueprints.factory import SystematicDesignProcess
-from soft.fuzzy.logic.inference import (
-    SpaceConfiguration,
-    Mapping,
-    Engine,
-    Specifications,
-    InferenceType,
-)
+from soft.computing.knowledge import KnowledgeBase
+from soft.computing.organize import SelfOrganize
+from soft.datasets import LabeledDataset
 from soft.fuzzy.logic.controller import FuzzyLogicController as FLC
+from soft.fuzzy.logic.inference import (Engine, InferenceType, Mapping,
+                                        SpaceConfiguration, Specifications)
 from soft.fuzzy.relation.continuous.tnorm import AlgebraicProduct, TNorm
-from soft.fuzzy.sets.continuous.impl import Gaussian, Lorentzian
 from soft.fuzzy.sets.continuous.abstract import ContinuousFuzzySet
+from soft.fuzzy.sets.continuous.impl import Gaussian, Lorentzian
 from soft.utilities.reproducibility import load_configuration
 
 from src.manim_presentation.utils import get_project_root

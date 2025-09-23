@@ -1,7 +1,6 @@
 from manim import *
-from manim_slides import Slide
-
 from manim_beamer import MANIM_BLUE
+from manim_slides import Slide
 
 config.background_color = WHITE
 

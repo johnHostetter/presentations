@@ -1,31 +1,11 @@
-import pandas as pd
 from decimal import Decimal
+
+import pandas as pd
+from manim import (BLACK, BLUE, DARK_BLUE, DOWN, GREEN, MAROON, PURPLE, RED,
+                   WHITE, Create, FadeIn, FadeOut, Group, ImageMobject,
+                   MathTex, MovingCameraScene, SurroundingRectangle, Table,
+                   Tex, TexTemplate, Uncreate, VGroup, config)
 from manim_slides import Slide
-from manim import (
-    config,
-    BLACK,
-    WHITE,
-    ImageMobject,
-    Table,
-    MathTex,
-    FadeIn,
-    FadeOut,
-    Tex,
-    Group,
-    DOWN,
-    RED,
-    Uncreate,
-    Create,
-    VGroup,
-    TexTemplate,
-    MovingCameraScene,
-    GREEN,
-    SurroundingRectangle,
-    DARK_BLUE,
-    MAROON,
-    BLUE,
-    PURPLE,
-)
 
 from src.manim_presentation.utils import get_project_root
 

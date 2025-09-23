@@ -1,4 +1,5 @@
 import re
+
 from manim import *
 from manim_slides import Slide
 from natsort import natsorted

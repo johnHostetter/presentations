@@ -1,12 +1,11 @@
 from dataclasses import dataclass
 
 import cv2  # pip install opencv-python
-import torch
 import gymnasium as gym
 import matplotlib.pyplot as plt
-
-from manim import *
+import torch
 from d3rlpy.datasets import get_cartpole
+from manim import *
 
 
 @dataclass

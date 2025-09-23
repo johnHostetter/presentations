@@ -1,23 +1,8 @@
 from typing import List
 
+from manim import (BLACK, DOWN, RIGHT, UP, WHITE, FadeIn, FadeOut, Group,
+                   ImageMobject, ReplacementTransform, Tex, Write, config)
 from manim_slides import Slide
-from natsort import natsorted
-from manim import (
-    ImageMobject,
-    Group,
-    RIGHT,
-    ReplacementTransform,
-    FadeIn,
-    config,
-    WHITE,
-    BLACK,
-    Tex,
-    DOWN,
-    UP,
-    Write,
-    Unwrite,
-    FadeOut,
-)
 
 from src.manim_presentation.utils import get_project_root
 

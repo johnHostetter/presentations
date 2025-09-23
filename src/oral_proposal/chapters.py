@@ -1,17 +1,15 @@
-from manim_timeline.timeline import Timeline
-from manim_timeline.timeline import TimelineCatchUp
-from src.oral_proposal.timeline_events import (
-    get_historical_context,
-    from_zadeh_to_nfn,
-    from_nfn_to_wang_mendel,
-    from_wang_mendel_to_apfrb,
-    from_apfrb_to_cew,
-    from_cew_to_lers,
-    from_lers_to_llm,
-    from_llm_to_fyd,
-    from_fyd_to_morphism,
-    expected_timeline,
-)
+from manim_timeline.timeline import Timeline, TimelineCatchUp
+
+from src.oral_proposal.timeline_events import (expected_timeline,
+                                               from_apfrb_to_cew,
+                                               from_cew_to_lers,
+                                               from_fyd_to_morphism,
+                                               from_lers_to_llm,
+                                               from_llm_to_fyd,
+                                               from_nfn_to_wang_mendel,
+                                               from_wang_mendel_to_apfrb,
+                                               from_zadeh_to_nfn,
+                                               get_historical_context)
 
 
 class History(Timeline):

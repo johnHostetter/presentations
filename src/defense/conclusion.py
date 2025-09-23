@@ -1,9 +1,9 @@
 from manim import *
-
 from manim_beamer.bibtex import BibTexManager
-from manim_beamer.slides import SlideWithBlocks
 from manim_beamer.blocks import AlertBlock, ExampleBlock
-from manim_beamer.lists import ItemizedList, AdvantagesList, DisadvantagesList
+from manim_beamer.lists import AdvantagesList, DisadvantagesList, ItemizedList
+from manim_beamer.slides import SlideWithBlocks
+
 from src.manim_presentation.utils import get_project_root
 
 config.background_color = WHITE
@@ -30,25 +30,37 @@ class Conclusion(SlideWithBlocks):
                     VGroup(
                         Tex(
                             r"NFNs' structure \& parameters are designed according to gradient descent",
-                            color=BLACK, font_size=42
+                            color=BLACK,
+                            font_size=42,
                         )
                     ),
                     VGroup(
                         Tex(
                             "Can easily work online or offline with other neural networks",
-                            color=BLACK, font_size=42
+                            color=BLACK,
+                            font_size=42,
                         )
                     ),
                     VGroup(
                         Tex(
-                            "Hierarchical NFNs are possible (as done here)", color=BLACK, font_size=42
+                            "Hierarchical NFNs are possible (as done here)",
+                            color=BLACK,
+                            font_size=42,
                         )
                     ),
                     VGroup(
-                        Tex("Recurrent NFNs are possible (future work)", color=BLACK, font_size=42)
+                        Tex(
+                            "Recurrent NFNs are possible (future work)",
+                            color=BLACK,
+                            font_size=42,
+                        )
                     ),
                     VGroup(
-                        Tex("As well as the usual advantages of NFNs:", color=BLACK, font_size=42)
+                        Tex(
+                            "As well as the usual advantages of NFNs:",
+                            color=BLACK,
+                            font_size=42,
+                        )
                     ),
                     ItemizedList(
                         items=[
@@ -73,10 +85,12 @@ class Conclusion(SlideWithBlocks):
             ),
         )
         alert_block = AlertBlock(
-            title="Future Work",
+            title="Existing Limitations",
             content=DisadvantagesList(
                 items=[
-                    VGroup(Tex(r"Computationally expensive", color=BLACK, font_size=42)),
+                    VGroup(
+                        Tex(r"Computationally expensive", color=BLACK, font_size=42)
+                    ),
                     ItemizedList(
                         items=[
                             VGroup(
@@ -93,9 +107,7 @@ class Conclusion(SlideWithBlocks):
                             ),
                         ]
                     ),
-                    VGroup(
-                        Tex(r"Rule Simplification", color=BLACK, font_size=42)
-                    ),
+                    VGroup(Tex(r"Rule Simplification", color=BLACK, font_size=42)),
                     # "Removal of fuzzy sets or fuzzy logic rules is not explored",
                     ItemizedList(
                         items=[

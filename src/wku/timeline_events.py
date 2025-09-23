@@ -1,12 +1,13 @@
 from manim_timeline.timeline_helper import TimelineEvent
-from src.oral_proposal.people.zadeh import Zadeh
-from src.oral_proposal.people.godel import Godel
-from src.oral_proposal.people.einstein import Einstein
-from src.oral_proposal.people.max_black import MaxBlack
+
 from src.oral_proposal.people.aristotle import Aristotle
-from src.oral_proposal.people.lukasiewicz import Lukasiewicz
-from src.oral_proposal.people.plato import PlatoTheoryOfForms
 from src.oral_proposal.people.bertrand_russell import BertrandRussell
+from src.oral_proposal.people.einstein import Einstein
+from src.oral_proposal.people.godel import Godel
+from src.oral_proposal.people.lukasiewicz import Lukasiewicz
+from src.oral_proposal.people.max_black import MaxBlack
+from src.oral_proposal.people.plato import PlatoTheoryOfForms
+from src.oral_proposal.people.zadeh import Zadeh
 from src.oral_proposal.timeline_events import make_ww2_slide
 
 

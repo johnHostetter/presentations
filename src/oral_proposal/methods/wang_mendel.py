@@ -1,45 +1,28 @@
 from typing import Set
 
-import torch
 import numpy as np
-
-from manim import (
-    config,
-    Axes,
-    BLACK,
-    Create,
-    FadeIn,
-    FadeOut,
-    ORIGIN,
-    Text,
-    UP,
-    VGroup,
-    WHITE,
-    Write,
-    DL,
-    Unwrite,
-)
-from manim_slides import Slide
+import torch
+from manim import (BLACK, DL, ORIGIN, UP, WHITE, Axes, Create, FadeIn, FadeOut,
+                   Text, Unwrite, VGroup, Write, config)
 from manim_beamer import MANIM_BLUE
+from manim_slides import Slide
 from manim_timeline import ItemColor
-
 from soft.datasets import LabeledDataset
-from soft.fuzzy.relation.continuous.tnorm import TNorm
 from soft.fuzzy.logic.rules import LinguisticVariables, Rule
-from soft.fuzzy.sets.continuous.abstract import ContinuousFuzzySet
-from soft.utilities.reproducibility import set_rng, load_configuration
-from soft.fuzzy.sets.continuous.impl import Gaussian
-from soft.fuzzy.unsupervised.cluster.online.ecm import (
-    apply_evolving_clustering_method as ECM,
-    LabeledClusters,
-)
 from soft.fuzzy.logic.rules.creation.wang_mendel import wang_mendel_method
-from soft.fuzzy.unsupervised.granulation.online.clip import (
-    apply_categorical_learning_induced_partitioning as CLIP,
-)
+from soft.fuzzy.relation.continuous.tnorm import TNorm
+from soft.fuzzy.sets.continuous.abstract import ContinuousFuzzySet
+from soft.fuzzy.sets.continuous.impl import Gaussian
+from soft.fuzzy.unsupervised.cluster.online.ecm import LabeledClusters
+from soft.fuzzy.unsupervised.cluster.online.ecm import \
+    apply_evolving_clustering_method as ECM
+from soft.fuzzy.unsupervised.granulation.online.clip import \
+    apply_categorical_learning_induced_partitioning as CLIP
+from soft.utilities.reproducibility import load_configuration, set_rng
 
 from src.manim_presentation.utils import get_project_root
-from src.oral_proposal.methods.common import get_data_and_env, display_cart_pole
+from src.oral_proposal.methods.common import (display_cart_pole,
+                                              get_data_and_env)
 
 set_rng(0)
 config.disable_caching = True  # may need to disable caching for the timeline

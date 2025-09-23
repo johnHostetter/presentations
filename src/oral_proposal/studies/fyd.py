@@ -2,28 +2,19 @@ from typing import Set, Tuple
 
 import igraph as ig
 from manim import *
+from manim_beamer.bibtex import BibTexManager
+from manim_beamer.blocks import AlertBlock, ExampleBlock
+from manim_beamer.lists import AdvantagesList
+from manim_beamer.lists import BulletedList as BL
+from manim_beamer.lists import DisadvantagesList, ItemizedList
+from manim_beamer.slides import (SlideShow, SlideWithBlocks, SlideWithList,
+                                 SlideWithTable)
 from manim_slides import Slide
 from manim_timeline.graph import GraphPair
-from manim_beamer.blocks import AlertBlock, ExampleBlock
-from manim_beamer.slides import (
-    SlideShow,
-    SlideWithList,
-    SlideWithBlocks,
-    SlideWithTable,
-)
-from manim_beamer.bibtex import BibTexManager
-from manim_beamer.lists import (
-    ItemizedList,
-    BulletedList as BL,
-    DisadvantagesList,
-    AdvantagesList,
-)
 
 from src.graph_example import NoCodeGraph
-from src.oral_proposal.studies.pyrenees import (
-    IntelligentTutoringSystemResults,
-)
 from src.manim_presentation.utils import get_project_root
+from src.oral_proposal.studies.pyrenees import IntelligentTutoringSystemResults
 
 config.background_color = WHITE
 light_theme_style = {

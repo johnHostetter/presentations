@@ -1,8 +1,7 @@
 from manim import *
-
-from manim_beamer.slides import SlideWithBlocks
-from manim_beamer.lists import AdvantagesList, DisadvantagesList
 from manim_beamer.blocks import AlertBlock, ExampleBlock, RemarkBlock
+from manim_beamer.lists import AdvantagesList, DisadvantagesList
+from manim_beamer.slides import SlideWithBlocks
 
 config.background_color = WHITE
 light_theme_style = {

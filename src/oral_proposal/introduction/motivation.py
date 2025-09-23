@@ -1,14 +1,12 @@
 from manim import *
-
 from manim_beamer.slides import SlideShow
-from src.oral_proposal.introduction.dnn import (
-    pros_and_cons as dnn_pros_and_cons,
-)
-from src.oral_proposal.introduction.nfn import (
-    pros_and_cons as nfn_pros_and_cons,
-)
-from src.oral_proposal.introduction.proposal import get_proposal
+
+from src.oral_proposal.introduction.dnn import \
+    pros_and_cons as dnn_pros_and_cons
+from src.oral_proposal.introduction.nfn import \
+    pros_and_cons as nfn_pros_and_cons
 from src.oral_proposal.introduction.outline import get_outline
+from src.oral_proposal.introduction.proposal import get_proposal
 
 config.background_color = WHITE
 light_theme_style = {

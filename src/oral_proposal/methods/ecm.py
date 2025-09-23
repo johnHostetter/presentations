@@ -1,29 +1,23 @@
-import torch
-
-from manim import *
-from manim_slides import Slide
-from time import time
 from copy import deepcopy
+from time import time
+
+import torch
+from manim import *
+from manim_beamer import MANIM_BLUE
+from manim_slides import Slide
+from manim_timeline.axes import AxisConfig, make_axes
 from sklearn import manifold
 from sklearn.manifold import TSNE
-
-from manim_beamer import MANIM_BLUE
-
-# from manim_timeline import ItemColor
-from src.oral_proposal.methods.common import ItemColor
-from manim_timeline.axes import make_axes, AxisConfig
 from soft.datasets import LabeledDataset
-from soft.utilities.reproducibility import set_rng, load_configuration
-from soft.fuzzy.unsupervised.cluster.online.ecm import (
-    apply_evolving_clustering_method as ECM,
-    LabeledClusters,
-)
+from soft.fuzzy.unsupervised.cluster.online.ecm import LabeledClusters
+from soft.fuzzy.unsupervised.cluster.online.ecm import \
+    apply_evolving_clustering_method as ECM
+from soft.utilities.reproducibility import load_configuration, set_rng
 
 from src.manim_presentation.utils import get_project_root
-from src.oral_proposal.methods.common import (
-    display_cart_pole,
-    get_data_and_env,
-)
+# from manim_timeline import ItemColor
+from src.oral_proposal.methods.common import (ItemColor, display_cart_pole,
+                                              get_data_and_env)
 
 set_rng(2)
 

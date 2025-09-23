@@ -1,15 +1,6 @@
+from manim import (BLACK, DOWN, WHITE, Create, SurroundingRectangle,
+                   SVGMobject, Tex, VGroup, config)
 from manim_slides import Slide
-from manim import (
-    config,
-    Tex,
-    BLACK,
-    WHITE,
-    VGroup,
-    DOWN,
-    SVGMobject,
-    Create,
-    SurroundingRectangle,
-)
 
 from src.manim_presentation.utils import get_project_root
 

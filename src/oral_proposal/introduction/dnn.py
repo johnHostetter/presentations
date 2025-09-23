@@ -1,9 +1,9 @@
 from manim import *
-
 from manim_beamer.bibtex import BibTexManager, CitedTex
-from manim_beamer.slides import SlideWithBlocks
 from manim_beamer.blocks import AlertBlock, ExampleBlock
-from manim_beamer.lists import ItemizedList, AdvantagesList, DisadvantagesList
+from manim_beamer.lists import AdvantagesList, DisadvantagesList, ItemizedList
+from manim_beamer.slides import SlideWithBlocks
+
 from src.manim_presentation.utils import get_project_root
 
 config.background_color = WHITE

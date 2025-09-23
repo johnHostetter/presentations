@@ -1,7 +1,6 @@
 from typing import List
 
-from manim import Table, Text, BOLD, BLACK
-
+from manim import BLACK, BOLD, Table, Text
 from manim_beamer.slides import SlideWithTable
 
 

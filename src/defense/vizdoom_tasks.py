@@ -1,6 +1,7 @@
 import time
 
-from manim import config, Tex, ImageMobject, BLACK, WHITE, UP, SurroundingRectangle
+from manim import (BLACK, UP, WHITE, ImageMobject, SurroundingRectangle, Tex,
+                   config)
 from manim_slides import Slide
 
 from src.manim_presentation.utils import get_project_root

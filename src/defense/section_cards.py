@@ -1,5 +1,4 @@
 from manim import Tex
-
 from manim_beamer.slides import PromptSlide
 
 

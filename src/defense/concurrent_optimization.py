@@ -1,7 +1,7 @@
 from manim import *
-
-from manim_beamer.bibtex import BibTexManager
+from manim_beamer.bibtex import BibTexManager, CitedTex
 from manim_beamer.slides import SlideShow
+
 from src.manim_presentation.utils import get_project_root
 from src.oral_proposal.prototype.notation import get_notation
 
@@ -12,10 +12,9 @@ light_theme_style = {
 }
 
 from manim import *
-
-from manim_beamer.slides import SlideWithBlocks
 from manim_beamer.blocks import AlertBlock, ExampleBlock
 from manim_beamer.lists import AdvantagesList, DisadvantagesList
+from manim_beamer.slides import SlideWithBlocks
 
 config.background_color = WHITE
 light_theme_style = {
@@ -207,8 +206,13 @@ def constrained_gumbel_softmax() -> SlideWithBlocks:
 
     constrained_gumbel_formula = VGroup(
         constrained_gumbel_formula,
-        bib.slide_short_cite(
-            "jang2017categoricalreparameterizationgumbelsoftmax", kwargs=cite_kwargs
+        CitedTex(
+            " ",
+            bib.slide_short_cite_after_join_with_brackets(
+                "jang2017categoricalreparameterizationgumbelsoftmax",
+            ),
+            color=BLACK,
+            font_size=36,
         ),
     ).arrange(RIGHT, buff=0.5)
 
@@ -225,8 +229,13 @@ def constrained_gumbel_softmax() -> SlideWithBlocks:
 
     noise_formula = VGroup(
         noise_formula,
-        bib.slide_short_cite(
-            "jang2017categoricalreparameterizationgumbelsoftmax", kwargs=cite_kwargs
+        CitedTex(
+            " ",
+            bib.slide_short_cite_after_join_with_brackets(
+                "jang2017categoricalreparameterizationgumbelsoftmax",
+            ),
+            color=BLACK,
+            font_size=36,
         ),
     ).arrange(RIGHT, buff=0.5)
 
@@ -251,8 +260,15 @@ def constrained_gumbel_softmax() -> SlideWithBlocks:
         # r"+ {\varphi (\tilde{\mathbf{I}}')^{T}}",
         color=BLACK,
     )
-    ste_trick_cite = bib.slide_short_cite(
-        "oord2018neuraldiscreterepresentationlearning"
+    ste_trick_cite = (
+        CitedTex(
+            " ",
+            bib.slide_short_cite_after_join_with_brackets(
+                "oord2018neuraldiscreterepresentationlearning",
+            ),
+            color=BLACK,
+            font_size=36,
+        ),
     )
     ste_formula = VGroup(
         Tex("Straight-Through Estimator", color=BLACK, font_size=36),
@@ -352,3 +368,4 @@ class CO(SlideShow):
 
 if __name__ == "__main__":
     CO().render()
+    # get_notation().render()

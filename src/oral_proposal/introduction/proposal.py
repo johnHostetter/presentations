@@ -1,11 +1,11 @@
 from typing import Type
 
 from manim import *
-
 from manim_beamer.bibtex import BibTexManager
-from manim_beamer.slides import SlideWithBlocks
-from manim_beamer.blocks import AlertBlock, ExampleBlock, Block
+from manim_beamer.blocks import AlertBlock, Block, ExampleBlock
 from manim_beamer.lists import AdvantagesList, DisadvantagesList
+from manim_beamer.slides import SlideWithBlocks
+
 from src.manim_presentation.utils import get_project_root
 
 config.background_color = WHITE

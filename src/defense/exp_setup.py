@@ -1,8 +1,9 @@
-from manim import TexTemplate, Tex, VGroup, BLACK, RIGHT, DARK_BLUE
-
-from manim_beamer.bibtex import BibTexManager
+from manim import BLACK, DARK_BLUE, RIGHT, Tex, TexTemplate, VGroup
+from manim_beamer.bibtex import BibTexManager, CitedTex
+from manim_beamer.lists import BulletedList as BL
+from manim_beamer.lists import ItemizedList
 from manim_beamer.slides import SlideWithList
-from manim_beamer.lists import ItemizedList, BulletedList as BL
+
 from src.manim_presentation.utils import get_project_root
 
 
@@ -96,9 +97,13 @@ class Setup(SlideWithList):  # TODO: enable height of the slide to be adjusted
                                 color=BLACK,
                                 font_size=36,
                             ),
-                            bib.slide_short_cite(
-                                "wang2016duelingnetworkarchitecturesdeep",
-                                kwargs=cite_kwargs,
+                            CitedTex(
+                                " ",
+                                bib.slide_short_cite_after_join_with_brackets(
+                                    "wang2016duelingnetworkarchitecturesdeep",
+                                ),
+                                color=BLACK,
+                                font_size=36,
                             ),
                         ),
                         VGroup(
@@ -142,7 +147,14 @@ class Setup(SlideWithList):  # TODO: enable height of the slide to be adjusted
                         ),
                         VGroup(
                             Tex("Adam", color=BLACK, font_size=36),
-                            bib.slide_short_cite("adam_optimizer", kwargs=cite_kwargs),
+                            CitedTex(
+                                " ",
+                                bib.slide_short_cite_after_join_with_brackets(
+                                    "adam_optimizer",
+                                ),
+                                color=BLACK,
+                                font_size=36,
+                            ),
                         ).arrange(RIGHT, buff=0.1),
                     ]
                 ),

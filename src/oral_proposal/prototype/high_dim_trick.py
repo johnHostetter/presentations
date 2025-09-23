@@ -1,12 +1,11 @@
 from manim import *
+from manim_beamer.bibtex import BibTexManager
+from manim_beamer.slides import SlideWithBlocks, SlideWithList
 from manim_slides import Slide
 from pyrr.rectangle import height
 
-from manim_beamer.bibtex import BibTexManager
-from manim_beamer.slides import SlideWithList, SlideWithBlocks
 from src.defense.amplify_firing_levels import AmplifyFiringLevels
 from src.defense.publications import Publications
-
 from src.manim_presentation.utils import get_project_root
 
 config.background_color = WHITE

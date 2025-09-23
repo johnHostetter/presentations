@@ -17,7 +17,8 @@ class BertrandRussell(Slide):
         paragraph, source, person, signature_group = self.draw(
             self, origin=ORIGIN, scale=1.0
         )
-        self.wait(10)
+        self.wait(1)
+        self.next_slide()
         self.play(
             FadeOut(
                 Group(VGroup(paragraph, source, person), signature_group), run_time=2
@@ -95,7 +96,8 @@ class BertrandRussell(Slide):
                     paragraph_1, paragraph_2, replace_mobject_with_target_in_scene=True
                 )
             )
-        return paragraph, source, person, signature_group
+
+        return paragraph_2, source, person, signature_group
 
 
 if __name__ == "__main__":

@@ -1,19 +1,8 @@
-from manim import (
-    config,
-    BLACK,
-    WHITE,
-    Tex,
-    DARK_BLUE,
-    UP,
-    Create,
-    ImageMobject,
-    DOWN,
-    FadeIn,
-    Group,
-)
+from manim import (BLACK, DARK_BLUE, DOWN, UP, WHITE, Create, FadeIn, Group,
+                   ImageMobject, Tex, config)
+from manim_beamer.bibtex import BibTexManager
 from manim_slides import Slide
 
-from manim_beamer.bibtex import BibTexManager
 from src.defense.publications import Publications
 from src.manim_presentation.utils import get_project_root
 

@@ -1,9 +1,8 @@
 from manim import *
-
 from manim_beamer.bibtex import BibTexManager
-from manim_beamer.lists import ItemizedList, BulletedList as BL
-from manim_beamer.slides import SlideShow, SlideWithList, SlideDiagram
-
+from manim_beamer.lists import BulletedList as BL
+from manim_beamer.lists import ItemizedList
+from manim_beamer.slides import SlideDiagram, SlideShow, SlideWithList
 from manim_timeline.utils import get_project_root
 
 config.background_color = WHITE
